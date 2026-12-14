@@ -59,7 +59,8 @@ jobs:
       - name: Validate changed workflow files
         if: steps.changed-files.outputs.has_workflows == 'true'
         run: |
-          python .github/scripts/validate_workflows.py $(cat workflow-files.txt)
+          mapfile -t files < workflow-files.txt
+          python .github/scripts/validate_workflows.py "${files[@]}"
 
       - name: Optional workflow visualization
         if: github.event_name == 'workflow_dispatch' && steps.changed-files.outputs.has_workflows == 'true'
